@@ -17,8 +17,8 @@ s, n = re.subn(r'<link rel="stylesheet" href="https://fonts[^>]*>', '''<meta nam
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Training">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#ffd000" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#dcb100" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1552b8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17479f" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./symbol-180.png">
 <link rel="icon" href="./symbol-192.png">''', s); assert n == 1
@@ -30,12 +30,10 @@ dialog.full{padding-top:env(safe-area-inset-top,0px)}.sh{padding-bottom:calc(16p
 body{-webkit-user-select:none;user-select:none}input,textarea{-webkit-user-select:text;user-select:text}
 </style>""")
 s, n = re.subn(r'<claude-share></claude-share>', '', s); assert n >= 1
-swap("</body>", """<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
-</body>""")
 (out / "index.html").write_text(s)
 (out / "manifest.webmanifest").write_text(json.dumps({
     "name": "Trainingstagebuch", "short_name": "Training", "lang": "de", "start_url": "./", "scope": "./", "id": "./",
-    "display": "standalone", "orientation": "portrait", "background_color": "#ffd000", "theme_color": "#ffd000",
+    "display": "standalone", "orientation": "portrait", "background_color": "#1552b8", "theme_color": "#1552b8",
     "icons": [{"src": f"./symbol-{n}.png", "sizes": f"{n}x{n}", "type": "image/png", "purpose": p} for n in (192, 512) for p in ("any", "maskable")]},
     ensure_ascii=False, indent=1))
 files = sorted(f.name for f in out.iterdir() if f.suffix in (".html", ".png", ".woff2", ".webmanifest"))

@@ -1,6 +1,6 @@
 # Trainingstagebuch
 
-App fürs Fitnessstudio: Trainingstage und Übungen anlegen, Gewichte und Wiederholungen eintragen, Fortschritt je Übung und Körpergewicht mit Wochenschnitt ansehen.
+App fürs Fitnessstudio: Trainingstage und Übungen anlegen, Gewichte, Wiederholungen und Notizen zur Maschineneinstellung eintragen, Fortschritt je Übung und Körpergewicht mit Wochenschnitt ansehen.
 
 Die App läuft nach der Installation ohne Internet. Alle Einträge bleiben auf dem Gerät und werden nirgendwohin übertragen.
 
