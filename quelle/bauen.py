@@ -20,8 +20,8 @@ s, n = re.subn(r'<link rel="stylesheet" href="https://fonts[^>]*>', '''<meta nam
 <meta name="theme-color" content="#1552b8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17479f" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./symbol-180.png">
-<link rel="icon" href="./symbol-192.png">''', s); assert n == 1
+<link rel="apple-touch-icon" href="./hamster-180.png">
+<link rel="icon" href="./hamster-192.png">''', s); assert n == 1
 faces = "".join(f'@font-face{{font-family:"{fam}";font-weight:{w};font-display:swap;src:url(./{f}-{w}.woff2) format("woff2")}}\n'
                 for fam, f, ws in (("Barlow", "barlow", (400, 500, 600)), ("Barlow Condensed", "barlow-condensed", (600, 700))) for w in ws)
 swap("<style>\n", "<style>\n" + faces)
@@ -34,7 +34,7 @@ s, n = re.subn(r'<claude-share></claude-share>', '', s); assert n >= 1
 (out / "manifest.webmanifest").write_text(json.dumps({
     "name": "Trainingstagebuch", "short_name": "Training", "lang": "de", "start_url": "./", "scope": "./", "id": "./",
     "display": "standalone", "orientation": "portrait", "background_color": "#1552b8", "theme_color": "#1552b8",
-    "icons": [{"src": f"./symbol-{n}.png", "sizes": f"{n}x{n}", "type": "image/png", "purpose": p} for n in (192, 512) for p in ("any", "maskable")]},
+    "icons": [{"src": f"./hamster-{n}.png", "sizes": f"{n}x{n}", "type": "image/png", "purpose": p} for n in (192, 512) for p in ("any", "maskable")]},
     ensure_ascii=False, indent=1))
 files = sorted(f.name for f in out.iterdir() if f.suffix in (".html", ".png", ".woff2", ".webmanifest"))
 ver = hashlib.sha256(b"".join((out / f).read_bytes() for f in files)).hexdigest()[:10]
